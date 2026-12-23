@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Spielstand">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC2UlEQVR42u3SvVEDMRCAUXVASA9UQECV9ENfHiAgIMR3J5vb1Up+M18B+/Pa0/OLdLXmBIJDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ3AIDgkOwSE4tDaO14/LrU1x4q/3t1t7dBx3UJiCyx0UynJpy7AYTiSIxUAibTEWQ4gksBhCpC3JIo1IMotkIm1tGaE+BsrI8dGWl9Hv4/L5/dsUMhJ8tEeQ0emjH0cRGdE+2oPI6PHRiaOUjFAf7XFkHProwVFQRpwPOODIxVFWxr6PQxxlZQT5gAOORBzFZez42MdRXEaEDzjgyMIxhYwtHzs4ppBxug844IADDjjggAMOOOBYBsdEMq762MIxkYxzfcABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwrIhjLh9/h9/CMZePE78JBxxwwAEHHHDAAQccK+GYxcfVyXdwzOLj3FfCAUcijvo+tsbex1Hfx+l/hAOOXByVfezMfIijso+IJ8IBRzqOmj72B+7BUdNH0AcDcVTzcThtJ45qPuLeF4ujjo+eUftx1PER+rtwHBV8BO21towkHGN9hO61sIw8HEOIpO21HosBONKI5C+VQyR5ozbkjnFERq0TTWTILm34Nf/Dpc7w53IpMnmb4r6CQ3AIDsEhOASHBIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhODRbP1QQqUN5q+aMAAAAAElFTkSuQmCC">
+  <link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC2UlEQVR42u3SvVEDMRCAUXVASA9UQECV9ENfHiAgIMR3J5vb1Up+M18B+/Pa0/OLdLXmBIJDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ3AIDgkOwSE4tDaO14/LrU1x4q/3t1t7dBx3UJiCyx0UynJpy7AYTiSIxUAibTEWQ4gksBhCpC3JIo1IMotkIm1tGaE+BsrI8dGWl9Hv4/L5/dsUMhJ8tEeQ0emjH0cRGdE+2oPI6PHRiaOUjFAf7XFkHProwVFQRpwPOODIxVFWxr6PQxxlZQT5gAOORBzFZez42MdRXEaEDzjgyMIxhYwtHzs4ppBxug844IADDjjggAMOOOBYBsdEMq762MIxkYxzfcABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwrIhjLh9/h9/CMZePE78JBxxwwAEHHHDAAQccK+GYxcfVyXdwzOLj3FfCAUcijvo+tsbex1Hfx+l/hAOOXByVfezMfIijso+IJ8IBRzqOmj72B+7BUdNH0AcDcVTzcThtJ45qPuLeF4ujjo+eUftx1PER+rtwHBV8BO21towkHGN9hO61sIw8HEOIpO21HosBONKI5C+VQyR5ozbkjnFERq0TTWTILm34Nf/Dpc7w53IpMnmb4r6CQ3AIDsEhOASHBIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhODRbP1QQqUN5q+aMAAAAAElFTkSuQmCC">
+  <title>Spielstand: Andrea &amp; Olaf</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-active: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --andrea: #38bdf8;
+      --olaf: #fb923c;
+      --accent: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      touch-action: manipulation;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100dvh;
+      padding: max(12px, env(safe-area-inset-top))
+               max(16px, env(safe-area-inset-right))
+               max(12px, env(safe-area-inset-bottom))
+               max(16px, env(safe-area-inset-left));
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    #startScreen, #endScreen {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 460px;
+      line-height: 1.45;
+    }
+
+    .primary-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 20px 56px;
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 800;
+      background: var(--accent);
+      color: #052e16;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.28);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.97);
+    }
+
+    #gameScreen {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rotate-hint {
+      display: none;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    @media (orientation: portrait) {
+      .rotate-hint {
+        display: block;
+      }
+    }
+
+    .board {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .player-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .score-card {
+      flex: 1;
+      min-height: 0;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 12px;
+      transition: transform 0.08s ease, background-color 0.08s ease;
+    }
+
+    .score-card:active {
+      transform: scale(0.985);
+      background: var(--surface-active);
+    }
+
+    .score-card.andrea {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .score-card.olaf {
+      border-color: rgba(251, 146, 60, 0.55);
+    }
+
+    .player-name {
+      font-size: clamp(1.4rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .andrea .player-name {
+      color: var(--andrea);
+    }
+
+    .olaf .player-name {
+      color: var(--olaf);
+    }
+
+    .score-value {
+      font-size: clamp(4.2rem, 15vh, 9.5rem);
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .adjust-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .adjust-btn {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .adjust-btn:active {
+      background: var(--surface-active);
+      transform: scale(0.97);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      height: 100%;
+      padding: 0 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+      background: var(--surface-active);
+    }
+
+    .ctrl-btn.end {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+
+    .wake-status {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .final-score {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 32px;
+    }
+  </style>
+</head>
+<body>
+  <main id="startScreen" class="screen active">
+    <h1 class="app-title">Andrea &amp; Olaf</h1>
+    <p class="subtitle">Querformat-Spielstand mit Bildschirm-Wachhaltefunktion (über HTTPS / localhost in Safari).</p>
+    <button id="startBtn" type="button" class="primary-btn">Start</button>
+  </main>
+
+  <main id="gameScreen" class="screen" aria-label="Spielstand">
+    <div class="rotate-hint">Für die beste Ansicht das iPhone ins Querformat drehen.</div>
+
+    <div class="board">
+      <section class="player-col">
+        <button id="andreaField" type="button" class="score-card andrea" aria-label="Punkt für Andrea hinzufügen">
+          <span class="player-name">Andrea</span>
+          <span id="andreaScore" class="score-value">0</span>
+        </button>
+        <div class="adjust-row">
+          <button id="andreaMinus" type="button" class="adjust-btn" aria-label="Andrea minus eins">&minus;</button>
+          <button id="andreaPlus" type="button" class="adjust-btn" aria-label="Andrea plus eins">+</button>
+        </div>
+      </section>
+
+      <section class="player-col">
+        <button id="olafField" type="button" class="score-card olaf" aria-label="Punkt für Olaf hinzufügen">
+          <span class="player-name">Olaf</span>
+          <span id="olafScore" class="score-value">0</span>
+        </button>
+        <div class="adjust-row">
+          <button id="olafMinus" type="button" class="adjust-btn" aria-label="Olaf minus eins">&minus;</button>
+          <button id="olafPlus" type="button" class="adjust-btn" aria-label="Olaf plus eins">+</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <button id="endBtn" type="button" class="ctrl-btn end">Ende</button>
+      <span id="wakeStatus" class="wake-status">Wachhaltefunktion: bereit</span>
+      <button id="restartBtn" type="button" class="ctrl-btn">Neustart</button>
+    </footer>
+  </main>
+
+  <main id="endScreen" class="screen">
+    <h1 class="app-title">Endstand</h1>
+    <div id="finalScoreText" class="final-score">Andrea 0 : 0 Olaf</div>
+    <button id="newGameBtn" type="button" class="primary-btn">Start</button>
+  </main>
+
+  <script>
+    const scores = { andrea: 0, olaf: 0 };
+    let gameActive = false;
+    let wakeLock = null;
+
+    const startScreen = document.getElementById('startScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const endScreen = document.getElementById('endScreen');
+    const andreaScoreEl = document.getElementById('andreaScore');
+    const olafScoreEl = document.getElementById('olafScore');
+    const finalScoreText = document.getElementById('finalScoreText');
+    const wakeStatusEl = document.getElementById('wakeStatus');
+
+    function showScreen(target) {
+      [startScreen, gameScreen, endScreen].forEach((el) => {
+        el.classList.toggle('active', el === target);
+      });
+    }
+
+    function renderScores() {
+      andreaScoreEl.textContent = scores.andrea;
+      olafScoreEl.textContent = scores.olaf;
+    }
+
+    function changeScore(player, delta) {
+      scores[player] = Math.max(0, scores[player] + delta);
+      renderScores();
+    }
+
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) {
+        wakeStatusEl.textContent = 'Wake Lock nicht verfügbar (HTTPS nötig)';
+        return;
+      }
+      try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeStatusEl.textContent = 'Bildschirm bleibt wach';
+        wakeLock.addEventListener('release', () => {
+          wakeLock = null;
+          if (gameActive) {
+            wakeStatusEl.textContent = 'Wachhaltefunktion pausiert';
+          }
+        });
+      } catch (err) {
+        wakeStatusEl.textContent = 'Wake Lock blockiert (z. B. Stromsparmodus)';
+      }
+    }
+
+    async function releaseWakeLock() {
+      if (wakeLock !== null) {
+        try {
+          await wakeLock.release();
+        } catch (err) {
+          // Bereits freigegeben
+        }
+        wakeLock = null;
+      }
+    }
+
+    async function startGame() {
+      scores.andrea = 0;
+      scores.olaf = 0;
+      gameActive = true;
+      renderScores();
+      showScreen(gameScreen);
+      if (screen.orientation && typeof screen.orientation.lock === 'function') {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+      await requestWakeLock();
+    }
+
+    async function restartGame() {
+      scores.andrea = 0;
+      scores.olaf = 0;
+      renderScores();
+      if (!wakeLock && gameActive) {
+        await requestWakeLock();
+      }
+    }
+
+    async function endGame() {
+      gameActive = false;
+      finalScoreText.textContent = `Andrea ${scores.andrea} : ${scores.olaf} Olaf`;
+      showScreen(endScreen);
+      await releaseWakeLock();
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startGame);
+    document.getElementById('newGameBtn').addEventListener('click', startGame);
+    document.getElementById('restartBtn').addEventListener('click', restartGame);
+    document.getElementById('endBtn').addEventListener('click', endGame);
+
+    document.getElementById('andreaField').addEventListener('click', () => changeScore('andrea', 1));
+    document.getElementById('andreaPlus').addEventListener('click', () => changeScore('andrea', 1));
+    document.getElementById('andreaMinus').addEventListener('click', () => changeScore('andrea', -1));
+
+    document.getElementById('olafField').addEventListener('click', () => changeScore('olaf', 1));
+    document.getElementById('olafPlus').addEventListener('click', () => changeScore('olaf', 1));
+    document.getElementById('olafMinus').addEventListener('click', () => changeScore('olaf', -1));
+
+    document.addEventListener('visibilitychange', () => {
+      if (gameActive && document.visibilityState === 'visible') {
+        requestWakeLock();
+      }
+    });
+  </script>
+</body>
+</html>
